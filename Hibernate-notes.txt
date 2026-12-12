@@ -1,0 +1,45 @@
+
+1) What is Configuration in Hibernate?
+
+Configuration is used to load Hibernate settings, database connection properties, and entity mapping information. It helps build the SessionFactory.
+
+2) What is SessionFactory?
+
+SessionFactory is responsible for creating Session objects.
+
+3) What is Session?
+
+   Session is the main interface used to interact with the database through Hibernate.
+
+4) What is programmatic configuration?
+   Programmatic configuration means configuring Hibernate using
+  Java code instead of writing configuration in an XML file.
+
+5) What is the difference between programmatic and XML configuration in Hibernate?
+
+   Programmatic configuration defines Hibernate settings through Java code, whereas XML configuration defines
+   settings in an external XML file that Hibernate loads during initialization.
+
+What is a Persistence Unit?
+
+A persistence unit is a named configuration that defines which entities and
+database settings belong to a particular persistence setup.
+
+For example, your application might have:
+- A development persistence unit.
+- A testing persistence unit.
+- A production persistence unit.
+
+7) What is a Dialect?
+
+Different databases support different SQL syntax and features.
+
+For example:
+- MySQL
+- PostgreSQL
+- Oracle
+- SQL Server
+Hibernate uses a dialect to understand database-specific SQL capabilities.
+
+In Hibernate 6, Hibernate can usually detect the dialect automatically from JDBC metadata.
+You generally don't need to configure it manually.
