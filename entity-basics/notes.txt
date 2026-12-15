@@ -1,0 +1,24 @@
+1. name()
+Specifies the name of the database table associated with the entity. If not specified, the entity name is used by default, subject to naming strategies.
+2. catalog()
+Specifies the database catalog in which the table belongs. If not specified, the database's default catalog is used.
+3. schema()
+Specifies the schema in which the database table is created or located. If not specified, the database user's default schema is used.
+4. uniqueConstraints()
+Defines additional unique constraints on one or more database columns. It is useful for preventing duplicate values or duplicate combinations of values.
+5. indexes()
+Defines database indexes on specific columns to improve query performance. You can create single-column or composite indexes.
+6. Table generation
+The uniqueConstraints and indexes properties are applied when database schema generation is enabled. If Hibernate is not generating or updating the schema, these annotations alone will not create the corresponding database constraints or indexes.
+
+1. IDENTITY
+The database automatically generates the primary key using its auto-increment mechanism. It is commonly used with MySQL databases.
+2. SEQUENCE
+Hibernate uses a database sequence object to generate unique primary key values. @SequenceGenerator configures the sequence name and allocation size.
+3. TABLE
+Hibernate uses a separate database table to manage primary key generation. It retrieves and updates identifier values from that generator table when creating new entities.
+
+What is allocationSize?
+allocationSize specifies how many ID values Hibernate allocates from a database sequence at a time.
+
+@Transient tells Hibernate not to persist a field in the database. You can still calculate its value using other fields in your entity.
