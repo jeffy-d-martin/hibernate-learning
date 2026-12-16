@@ -22,3 +22,37 @@ What is allocationSize?
 allocationSize specifies how many ID values Hibernate allocates from a database sequence at a time.
 
 @Transient tells Hibernate not to persist a field in the database. You can still calculate its value using other fields in your entity.
+
+1. String: Used to store text-based data such as names, email addresses, and descriptions. Hibernate generally maps Java String to the SQL VARCHAR type.
+
+2. Numeric Types: Used to store numerical values such as quantities, counts, and ratings. Hibernate maps Java numeric types like Integer, Long, Float, and Double to their corresponding SQL numeric types.
+
+3. Boolean: Used to represent two logical values: true and false. Hibernate generally maps it to the SQL BOOLEAN type.
+
+4. Enums: Used to represent a fixed set of predefined constant values, such as order statuses or user roles. Hibernate supports storing enums as STRING or ORDINAL, and STRING is generally recommended.
+
+5. UUID: UUID (Universally Unique Identifier) is a 128-bit identifier used to uniquely identify records across different systems. Hibernate supports UUID generation and maps it to a database-supported UUID representation.
+
+6. LocalDate: Represents a date without time or timezone information. Hibernate maps it to the SQL DATE type.
+
+7. LocalDateTime: Represents both date and time without timezone information. Hibernate generally maps it to the SQL TIMESTAMP type.
+
+8. Instant: Represents a specific moment on the global UTC timeline. It is commonly used for storing timestamps such as account creation time and transaction time.
+
+9. BigDecimal: Used to represent decimal numbers with high precision and accurate decimal arithmetic. It is commonly mapped to SQL DECIMAL or NUMERIC and is recommended for financial calculations.
+
+10. Binary Types: Used to store raw binary data such as images, PDFs, and documents. Java's byte[] is commonly mapped to SQL binary or BLOB types.
+
+1. EnumType.STRING: Stores the actual name of the enum constant as a string in the database. It is recommended because adding or reordering enum constants does not change the meaning of existing stored values.
+
+2. EnumType.ORDINAL: Stores the numerical position (index) of the enum constant in the database, starting from zero. It is generally avoided because adding or reordering enum constants can change the meaning of existing stored values.
+
+What is @Converter in Hibernate/JPA?
+@Converter is used to convert a Java attribute into a different database representation and vice versa.
+
+For example, suppose your Java enum contains:
+public enum PaymentStatus {
+    PENDING,
+    SUCCESS,
+    FAILED
+}

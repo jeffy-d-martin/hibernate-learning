@@ -1,6 +1,9 @@
 
 package entity;
 
+import converter.StageConverter;
+import enums.Stage;
+import enums.Status;
 import jakarta.persistence.*;
 
 @Entity
@@ -30,8 +33,36 @@ public class User {
     @Transient
     private String studentId;
 
-    public User( String name) {
+    @Enumerated(EnumType.STRING)
+    private Status status;
+
+    @Convert(converter = StageConverter.class)
+    @Enumerated(EnumType.STRING)
+    private Stage stage;
+
+    public User(String name, Status status , Stage stage) {
         this.name = name;
+        this.status = status;
+        this.stage = stage;
+    }
+
+    public User() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Stage getStage() {
+        return stage;
+    }
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {
@@ -50,15 +81,11 @@ public class User {
         this.studentId = studentId;
     }
 
-    public User(){
-
+    public Status getStatus() {
+        return status;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
+    public void setStatus(Status status) {
+        this.status = status;
     }
 }

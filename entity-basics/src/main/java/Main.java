@@ -1,5 +1,7 @@
 
 import entity.User;
+import enums.Stage;
+import enums.Status;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -19,13 +21,13 @@ public class Main {
             try {
 
                 // Create User object
-                User user = new User("Jeffy");
+                User user = new User("Jeffy" , Status.shiping , Stage.OLD);
 
 
 
                 // Insert the User
                 session.persist(user);
-                User user1 = new User("Fasil");
+                User user1 = new User("Fasil" , Status.shiping , Stage.YOUNG);
                 session.persist(user1);
 
                 // Commit Transaction
