@@ -40,10 +40,27 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Stage stage;
 
+    @Embedded
+    private Address homeAddress;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "dist", column = @Column(name = "office_dist")),
+            @AttributeOverride(name = "state", column = @Column(name = "office_state"))
+    })
+    private Address officeAddress;
+
     public User(String name, Status status , Stage stage) {
         this.name = name;
         this.status = status;
         this.stage = stage;
+    }
+
+    public User(String name, Status status, Stage stage, Address homeAddress) {
+        this.name = name;
+        this.status = status;
+        this.stage = stage;
+        this.homeAddress = homeAddress;
     }
 
     public User() {
@@ -87,5 +104,21 @@ public class User {
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public Address getHomeAddress() {
+        return homeAddress;
+    }
+
+    public void setHomeAddress(Address homeAddress) {
+        this.homeAddress = homeAddress;
+    }
+
+    public Address getOfficeAddress() {
+        return officeAddress;
+    }
+
+    public void setOfficeAddress(Address officeAddress) {
+        this.officeAddress = officeAddress;
     }
 }

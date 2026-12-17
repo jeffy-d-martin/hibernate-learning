@@ -1,4 +1,5 @@
 
+import entity.Address;
 import entity.User;
 import enums.Stage;
 import enums.Status;
@@ -21,13 +22,18 @@ public class Main {
             try {
 
                 // Create User object
-                User user = new User("Jeffy" , Status.shiping , Stage.OLD);
+                Address homeAddress = new Address("Chennai", "Tamil Nadu");
+                Address officeAddress = new Address("Hyderabad", "Telangana");
+                User user = new User("Jeffy", Status.shiping, Stage.OLD, homeAddress);
+                user.setOfficeAddress(officeAddress);
 
 
 
                 // Insert the User
                 session.persist(user);
-                User user1 = new User("Fasil" , Status.shiping , Stage.YOUNG);
+                User user1 = new User("Fasil", Status.shiping, Stage.YOUNG);
+                user1.setHomeAddress(new Address("Bengaluru", "Karnataka"));
+                user1.setOfficeAddress(new Address("Pune", "Maharashtra"));
                 session.persist(user1);
 
                 // Commit Transaction
@@ -36,6 +42,8 @@ public class Main {
                 User user2 = session.get(User.class,1);
 
                 System.out.println(user2.getStudentId());
+                System.out.println("Home: " + user2.getHomeAddress());
+                System.out.println("Office: " + user2.getOfficeAddress());
                 System.out.println("User inserted successfully!");
                 System.out.println("Generated ID: " + user.getId());
 
